@@ -18,16 +18,10 @@ Instead of treating Power Apps purely as a bare-bones form built from scratch or
 
 ## Architecture & Screen Flow
 
-![System Architecture Diagram](Student%20Management%20App%20%E2%80%93%20Architecture.jpg)[cite: 7]
+![System Architecture Diagram](Student%20Management%20App%20%E2%80%93%20Architecture.jpg)
 
-![Rows & Columns Screen Flow](app_screen_flow_readme_2.png)[cite: 12]
+![Rows & Columns Screen Flow](app_screen_flow_readme.png)
 
-### Additional Files in Repository
-- **Earlier Screen Flow Draft:** ![Earlier Screen Flow Draft](app_screen_flow_readme.png)[cite: 11]
-- **System Architecture Blueprint (Latest PDF):** [Student Management App – Architecture_4.pdf](Student%20Management%20App%20%E2%80%93%20Architecture_4.pdf)[cite: 10]
-- **Earlier Architecture Draft (PDF):** [Student Management App – Architecture.pdf](Student%20Management%20App%20%E2%80%93%20Architecture.pdf)[cite: 7]
-
----
 
 ## System Overview
 
@@ -71,13 +65,3 @@ Key modeling, formula, and navigation choices across the solution include:
 - **Full Report Launch + Mobile Layouts:** Pairs a mobile-first Power Apps experience with mobile-configured Power BI report views and drillthrough navigation[cite: 8, 10, 11]
 
 ---
-
-## Repository Structure
-
-```text
-├── README.md
-├── Student Management App – Architecture.jpg
-├── Student Management App – Architecture.pdf
-├── Student Management App – Architecture_4.pdf
-├── app_screen_flow_readme.png
-└── app_screen_flow_readme_2.png
