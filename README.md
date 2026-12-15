@@ -1,65 +1,92 @@
 # Student & Batch Operations Platform
 
-A mobile-first **Power Apps** canvas application and **Power BI** reporting solution built to streamline daily student operations, installment fee tracking, and batch analytics in one unified workflow—backed by **OneDrive for Business (Excel)**.
+A mobile-first **Power Apps** canvas app and **Power BI** reporting solution that streamlines daily student operations, installment fee tracking, and batch analytics in one workflow, backed by **OneDrive for Business (Excel)**.
 
-> **Note:** Sample/anonymized data is used for illustration and portfolio demonstration purposes.
+> **Note:** All data shown is sample or anonymized data, used for illustration and portfolio purposes.
 
 ---
 
-## Why I Built This (Problem & Workflow Automation)
+## Why I Built This
 
-Instead of treating Power Apps purely as a bare-bones form built from scratch or forcing staff to juggle disconnected spreadsheets, manual fee calculators, and separate messaging apps, this solution automates the end-to-end operational workflow so everything can be managed from a single mobile app.
+Staff often juggle disconnected spreadsheets, manual fee calculations, and a separate messaging app. This solution brings the whole workflow into one mobile app: search and enroll students, record payments, and contact students, all from one place.
 
-- **One-Stop Daily Operations:** Search students by name or batch, add or edit enrollments, record installment payments, and contact students via **WhatsApp** or **Phone** directly from one screen
-- **Automated Calculations & Standardized Inputs:** Net fees (`CourseFee` minus `Discount`), lookup-driven dropdowns (`Dim_Batch`, `Dim_Channel`, `Dim_Installment`), and dynamic DAX metrics (`Total Collected`, `Pending Balance`, `Collection %`) eliminate manual entry errors and repetitive spreadsheet work
-- **Instant Decision Visibility:** Jump straight from daily data entry in Power Apps into the interactive **Power BI** report (desktop or mobile layout) to inspect batch-level collections and student installment histories.
+![Home screen of the Power Apps app](screenshots/home.png)
+
+- **One place for daily operations:** Search students by name or batch, add or edit enrollments, record installment payments, and contact students by WhatsApp or phone directly from the app.
+- **Automatic calculations:** Net fee (`CourseFee` minus `Discount`), lookup-driven dropdowns (`Dim_Batch`, `Dim_Channel`, `Dim_Installment`), and DAX measures (`Total Collected`, `Pending Balance`, `Collection %`) reduce manual entry and repetitive spreadsheet work.
+- **Direct path to insights:** Open the Power BI report from the app to review batch-level collections and each student's installment history.
 
 ---
 
 ## Architecture & Screen Flow
 
-![System Architecture Diagram](Student%20Management%20App%20%E2%80%93%20Architecture.jpg)
+![System architecture diagram](Student%20Management%20App%20%E2%80%93%20Architecture.jpg)
 
-![Rows & Columns Screen Flow](app_screen_flow_readme.png)
+The app opens to a Welcome screen, then the Home screen. From there, users go to Student Profile, Add New Students, Payment Records, Record Payment, or the Power BI dashboard.
 
+![Student Profile screen](screenshots/student_profile.png)
+
+---
 
 ## System Overview
 
-### 1. Frontend Layer — Power Apps (Canvas App)
-The app organizes daily operations across focused screens and forms:
-- **Loading Screen:** Initial entry screen leading into the Home screen
-- **Home Screen:** Central hub with navigation and launch actions:
-  - **View Students:** Opens the Student Profile screen to search by `StudentName`, filter by `BatchID`, view student details, and trigger quick actions (Home, WhatsApp chat, Phone call, or Edit)
-  - **New Students:** Opens the Edit Student form in new-record mode
-  - **View Payments:** Opens the Payment Record screen with filtering by `StudentName`, `BatchID`, and payment date, plus edit access into the payment form
-  - **Add Payments:** Opens the Payment form in new-record mode
-  - **View Dashboard:** Launches the Power BI report in Power BI Service or Power BI Mobile
-- **Forms:**
-  - **Edit Student Form:** Captures or updates student records (`StudentID`, `StudentName`, `StudentPhone`, `StudentEmail`, `Channel`, `BatchID`, `BatchTime`, `Highest Qualification`, `Place`, `BloodGroup`, `ReferralSource`, `DateOfJoining`, `CourseFee`, `Discount`, `TotalFee`), with dropdowns driven by lookup tables and `Save` / `Cancel` actions writing to `Tb_Student`
-  - **Payment Form:** Captures or updates installment entries (`PaymentID`, `BatchID`, `StudentName`, `PaymentDate`, `StudentID`, `ReceivedBy`, `PaymentMode`, `InstallmentNo`, `AmountPaid`, `InstallmentMode`, `Remarks`), with lookup-backed dropdowns writing to `Tb_Payments`
-### 2. Data Layer — OneDrive for Business (Excel)
-The workbook structures core records and form options across dedicated tables:
-- **Core Tables:**
-  - `Tb_Student` (1-side key: `StudentID`) — stores student profile, batch, enrollment, and net fee (`TotalFee`) records
-  - `Tb_Payments` (many-side key: `StudentID`) — stores individual installment transactions linked to students
-- **Lookup Dimension Tables:**
-  - `Dim_Batch` — feeds `BatchID` dropdowns (`BatchName`)
-  - `Dim_Channel` — feeds `Channel` dropdowns (`Offline`, `Online BI`, `Online DA`, `Pre-Recorded`)
-  - `Dim_Installment` — feeds `InstallmentNo` dropdowns (`Installment 1` through `Installment 5`)
+### 1. Frontend Layer: Power Apps (Canvas App)
 
-### 3. Analytics Layer — Power BI
-Power BI connects to the workbook to support reporting, mobile viewing, and drillthrough analysis:
-- **Multi-Page & Mobile-Friendly Reporting:** Built on `Tb_Student` and `Tb_Payments` with dedicated mobile layouts and a drillthrough view (`Student Payment Details`) for inspecting a single student's installment history
-- **DAX-Driven Metrics:** Balance and collection KPIs (`Total Net Fee`, `Total Collected`, `Pending Balance`, `Collection %`, `Students With Dues`) are calculated dynamically in Power BI via DAX rather than stored manually in Excel
-- **Refresh:** Supports scheduled or manual refresh from the OneDrive workbook in Power BI Service.
+The app is organised into focused screens:
+
+- **Welcome screen:** Entry screen that leads to the Home screen.
+- **Home screen:** Central hub with five buttons: **Find Students**, **Add New Students**, **View Payments**, **New Payments**, and **View Dashboard**.
+- **Student Profile:** Search by student name or batch, view details, and use quick actions: Home, WhatsApp, Phone, and Edit.
+- **Add New Students:** Form for new student records. Dropdowns come from lookup tables, and Save and Cancel write to `Tb_Student`.
+- **Payment Records:** List of payments, filterable by `StudentName`, `BatchID`, and payment date, with access to each payment's details.
+- **Record Payment:** Form for new installment entries. Dropdowns come from lookup tables, and Save writes to `Tb_Payments`.
+- **View Dashboard:** Opens the Power BI report.
+
+![Add New Students form](screenshots/add_student.png)
+
+**Key fields on Add New Students:** `StudentID`, `StudentName`, `StudentPhone`, `StudentEmail`, `Channel`, `BatchID`, `BatchTime`, `HighestQualification`, `Place`, `BloodGroup`, `ReferralSource`, `DateOfJoining`, `CourseFee`, `Discount`, `TotalFee`.
+
+**Key fields on Record Payment:** `PaymentID`, `BatchID`, `StudentName`, `PaymentDate`, `StudentID`, `ReceivedBy`, `PaymentMode`, `InstallmentNo`, `AmountPaid`, `InstallmentMode`, `Remarks`.
+
+### 2. Data Layer: OneDrive for Business (Excel)
+
+The workbook stores core records and the lookup values used by the forms.
+
+**Core tables**
+
+| Table | Purpose |
+|---|---|
+| `Tb_Student` | One row per student (key: `StudentID`), with profile, batch, enrollment, and net fee (`TotalFee`) |
+| `Tb_Payments` | One row per installment, linked to a student by `StudentID` |
+
+**Lookup tables**
+
+| Table | Feeds |
+|---|---|
+| `Dim_Batch` | `BatchID` dropdowns (`BatchName`) |
+| `Dim_Channel` | `Channel` dropdowns: `Offline`, `Online BI`, `Online DA`, `Pre-Recorded` |
+| `Dim_Installment` | `InstallmentNo` dropdowns: `Installment 1` to `Installment 5` |
+
+> **Screenshot placeholder:** Add a picture of the Excel workbook's tables here.
+
+### 3. Analytics Layer: Power BI
+
+Power BI connects to the workbook for reporting, mobile viewing, and drillthrough.
+
+- **Pages:** Student & Enrollment Overview, Payments & Dues, and a drillthrough page, **Student Payment Details**, which shows one student's installment history.
+- **Mobile layouts:** The report includes layouts for phone viewing.
+- **DAX measures:** `Total Net Fee`, `Total Collected`, `Pending Balance`, `Collection %`, and `Students With Dues` are calculated in Power BI, not stored in Excel.
+- **Refresh:** Scheduled or manual refresh from the OneDrive workbook in Power BI Service.
+
+![Power BI dashboard](screenshots/powerbi_dashboard.png)
 
 ---
 
 ## Key Design Decisions
 
-Key modeling, formula, and navigation choices across the solution include:
-- **Normalized 1:Many Relationship on `StudentID`:** Connects one `Tb_Student` record to multiple `Tb_Payments` installment rows so partial and multi-installment payments are tracked cleanly without duplicating student records
-- **Lookup-Driven Dropdowns:** Uses `Dim_Batch`, `Dim_Channel`, and `Dim_Installment` to keep form inputs standardized across student and payment entries
-- **Dynamic DAX KPIs & Non-Negative Pending Balance:** Computes fee collection and dues dynamically in DAX (clamping pending balance at `0` with `MAX([Total Net Fee] - [Total Collected], 0)`) to avoid stale manual balances in Excel
-- **Full Report Launch + Mobile Layouts:** Pairs a mobile-first Power Apps experience with mobile-configured Power BI report views and drillthrough navigation.
----
+- **One-to-many link on `StudentID`:** One `Tb_Student` row connects to many `Tb_Payments` rows, so partial and multi-installment payments are tracked without duplicating student records.
+- **Lookup-driven dropdowns:** `Dim_Batch`, `Dim_Channel`, and `Dim_Installment` keep student and payment entries consistent.
+- **Calculated balances:** Collections and dues are calculated by DAX rather than entered by hand. `Pending Balance` is `MAX([Total Net Fee] - [Total Collected], 0)`, so it never goes negative.
+- **Mobile-first app with a matching report:** The Power Apps screens and the Power BI mobile layout work together, with drillthrough from a batch to a single student.
+
+![Payment Details screen](screenshots/payment_details.png)
