@@ -1,4 +1,4 @@
-# Rows & Columns: Student & Batch Operations Platform
+# Student & Batch Operations Platform
 
 A mobile-first **Power Apps** canvas application and **Power BI** reporting solution built to streamline daily student operations, installment fee tracking, and batch analytics in one unified workflow—backed by **OneDrive for Business (Excel)**.
 
