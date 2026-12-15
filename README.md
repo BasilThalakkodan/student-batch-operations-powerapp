@@ -10,7 +10,7 @@ A mobile-first **Power Apps** canvas app and **Power BI** reporting solution tha
 
 Staff often juggle disconnected spreadsheets, manual fee calculations, and a separate messaging app. This solution brings the whole workflow into one mobile app: search and enroll students, record payments, and contact students, all from one place.
 
-![Home screen of the Power Apps app](screenshots/home.png)
+![Home screen of the Power Apps app](Home%20Screen.jpeg)
 
 - **One place for daily operations:** Search students by name or batch, add or edit enrollments, record installment payments, and contact students by WhatsApp or phone directly from the app.
 - **Automatic calculations:** Net fee (`CourseFee` minus `Discount`), lookup-driven dropdowns (`Dim_Batch`, `Dim_Channel`, `Dim_Installment`), and DAX measures (`Total Collected`, `Pending Balance`, `Collection %`) reduce manual entry and repetitive spreadsheet work.
@@ -24,7 +24,7 @@ Staff often juggle disconnected spreadsheets, manual fee calculations, and a sep
 
 The app opens to a Welcome screen, then the Home screen. From there, users go to Student Profile, Add New Students, Payment Records, Record Payment, or the Power BI dashboard.
 
-![Student Profile screen](screenshots/student_profile.png)
+![Student Profile screen](View%20Student%20Record.jpeg)
 
 ---
 
@@ -42,11 +42,13 @@ The app is organised into focused screens:
 - **Record Payment:** Form for new installment entries. Dropdowns come from lookup tables, and Save writes to `Tb_Payments`.
 - **View Dashboard:** Opens the Power BI report.
 
-![Add New Students form](screenshots/add_student.png)
+![Add New Students form](Add%20New%20Students.jpeg)
 
 **Key fields on Add New Students:** `StudentID`, `StudentName`, `StudentPhone`, `StudentEmail`, `Channel`, `BatchID`, `BatchTime`, `HighestQualification`, `Place`, `BloodGroup`, `ReferralSource`, `DateOfJoining`, `CourseFee`, `Discount`, `TotalFee`.
 
 **Key fields on Record Payment:** `PaymentID`, `BatchID`, `StudentName`, `PaymentDate`, `StudentID`, `ReceivedBy`, `PaymentMode`, `InstallmentNo`, `AmountPaid`, `InstallmentMode`, `Remarks`.
+
+![Record Payment form](New%20Payment%20Record.jpeg)
 
 ### 2. Data Layer: OneDrive for Business (Excel)
 
@@ -78,7 +80,11 @@ Power BI connects to the workbook for reporting, mobile viewing, and drillthroug
 - **DAX measures:** `Total Net Fee`, `Total Collected`, `Pending Balance`, `Collection %`, and `Students With Dues` are calculated in Power BI, not stored in Excel.
 - **Refresh:** Scheduled or manual refresh from the OneDrive workbook in Power BI Service.
 
-![Power BI dashboard](screenshots/powerbi_dashboard.png)
+![Power BI dashboard](Dash%201.jpeg)
+
+![Payments & Dues dashboard](Dash%202.jpeg)
+
+![Student Payment Details drillthrough](Dash%20DrillThrough.jpeg)
 
 ---
 
@@ -89,4 +95,4 @@ Power BI connects to the workbook for reporting, mobile viewing, and drillthroug
 - **Calculated balances:** Collections and dues are calculated by DAX rather than entered by hand. `Pending Balance` is `MAX([Total Net Fee] - [Total Collected], 0)`, so it never goes negative.
 - **Mobile-first app with a matching report:** The Power Apps screens and the Power BI mobile layout work together, with drillthrough from a batch to a single student.
 
-![Payment Details screen](screenshots/payment_details.png)
+![Payment Details screen](VIew%20Payments.jpeg)
